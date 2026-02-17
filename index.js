@@ -30,6 +30,10 @@ async function getItems() {
 async function addItem(item) {
   await db.query('INSERT INTO items (title) VALUES ($1)', [item]);
 }
+
+async function updateItem(id, title) {
+  await db.query('UPDATE items SET title = $1 WHERE id = $2', [title, id]);
+}
 // let items = [
 //   { id: 1, title: 'Buy milk' },
 //   { id: 2, title: 'Finish homework' },
@@ -50,7 +54,11 @@ app.post('/add', async (req, res) => {
   res.redirect('/');
 });
 
-app.post('/edit', (req, res) => {});
+app.post('/edit', async (req, res) => {
+  const { updatedItemId, updatedItemTitle } = req.body;
+  await updateItem(updatedItemId, updatedItemTitle);
+  res.redirect('/');
+});
 
 app.post('/delete', (req, res) => {});
 
