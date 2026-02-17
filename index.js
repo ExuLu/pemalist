@@ -1,11 +1,21 @@
 import express from 'express';
 import bodyParser from 'body-parser';
 import * as dotenv from 'dotenv';
+import pg from 'pg';
 
 dotenv.config();
 
 const app = express();
 const port = 3000;
+
+const db = new pg.Client({
+  user: 'postgres',
+  password: process.env.DB_PASSWORD,
+  port: 5432,
+  host: 'localhost',
+  database: 'permalist',
+});
+db.connect();
 
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.static('public'));
