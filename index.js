@@ -26,6 +26,10 @@ async function getItems() {
 
   return items;
 }
+
+async function addItem(item) {
+  await db.query('INSERT INTO items (title) VALUES ($1)', [item]);
+}
 // let items = [
 //   { id: 1, title: 'Buy milk' },
 //   { id: 2, title: 'Finish homework' },
@@ -40,9 +44,9 @@ app.get('/', async (req, res) => {
   });
 });
 
-app.post('/add', (req, res) => {
+app.post('/add', async (req, res) => {
   const item = req.body.newItem;
-  items.push({ title: item });
+  await addItem(item);
   res.redirect('/');
 });
 
