@@ -20,12 +20,20 @@ db.connect();
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.static('public'));
 
-let items = [
-  { id: 1, title: 'Buy milk' },
-  { id: 2, title: 'Finish homework' },
-];
+async function getItems() {
+  const res = await db.query('SELECT * FROM items');
+  const items = res.rows;
 
-app.get('/', (req, res) => {
+  return items;
+}
+// let items = [
+//   { id: 1, title: 'Buy milk' },
+//   { id: 2, title: 'Finish homework' },
+// ];
+
+app.get('/', async (req, res) => {
+  const items = await getItems();
+
   res.render('index.ejs', {
     listTitle: 'Today',
     listItems: items,
