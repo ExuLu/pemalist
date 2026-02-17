@@ -34,10 +34,10 @@ async function addItem(item) {
 async function updateItem(id, title) {
   await db.query('UPDATE items SET title = $1 WHERE id = $2', [title, id]);
 }
-// let items = [
-//   { id: 1, title: 'Buy milk' },
-//   { id: 2, title: 'Finish homework' },
-// ];
+
+async function deleteItem(id) {
+  await db.query('DELETE FROM items WHERE id = $1', [id]);
+}
 
 app.get('/', async (req, res) => {
   const items = await getItems();
@@ -60,7 +60,11 @@ app.post('/edit', async (req, res) => {
   res.redirect('/');
 });
 
-app.post('/delete', (req, res) => {});
+app.post('/delete', async (req, res) => {
+  const { deleteItemId } = req.body;
+  await deleteItem(deleteItemId);
+  res.redirect('/');
+});
 
 app.listen(port, () => {
   console.log(`Server running on port ${port}`);
